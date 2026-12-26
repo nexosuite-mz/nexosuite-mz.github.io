@@ -38,7 +38,7 @@ dialog{margin:auto;border:0;background:none}dialog img{max-height:92vh;max-width
 <script>
 const $=s=>document.querySelector(s),all=s=>document.querySelectorAll(s);
 // No GitHub Pages, os APKs vêm da última "Release" do repositório
-const u=location.hostname.split('.')[0],repo=location.pathname.split('/')[1];
+const u=location.hostname.split('.')[0],seg=location.pathname.split('/')[1],repo=!seg||seg.includes('.')?location.hostname:seg;
 const base=location.hostname.endsWith('.github.io')?`https://github.com/${u}/${repo}/releases/latest/download/`:'';
 let v={telefone:'nexo-telefone.apk',mensagens:'nexo-mensagens.apk'};
 const ligar=()=>all('[data-app]').forEach(a=>a.href=base+v[a.dataset.app]);ligar();
